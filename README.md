@@ -21,9 +21,9 @@
 
 ![完整 PCB 布线视图](fixtures/breathing_full/pcb_real.png)
 
-## 学习开源：555 LED 板手工复刻
+## 照着开源板布线：555 LED 板 1:1 复刻
 
-不只闭门造车——我们参考了 GitHub 上经过验证的开源板 **yendiDev/555-blinker-pcb**（DIP-8 NE555 + 直插 LED/阻容/电池端子，经典 555 无稳态电路），在嘉立创 EDA 专业版里用真实器件手工逐网布线复刻：电源/地走板边通道、信号线 45° 斜切避开焊盘，44 段走线 / 0 过孔 / 单面布通。复刻板截图见 `fixtures/opensource_reference/yendi_555_blinker/replica_pcb.png`，详见 [复刻说明](fixtures/opensource_reference/yendi_555_blinker/复刻说明.md)。
+不只闭门造车——直接解析 GitHub 开源板 **yendiDev/555-blinker-pcb** 的 `.kicad_pcb`，把它的 **34 段走线坐标按全局坐标 1:1 照抄**到嘉立创 EDA（含 45° 斜切、电源/地分层、走线成束），34/34 段全部落盘、无连接错误。器件按开源坐标+旋转放置真实直插件（DIP-8 NE555、直插 LED/阻容、电解电容、端子）。复刻板截图 `fixtures/opensource_reference/yendi_555_blinker/replica_exact.png`，详见 [复刻说明](fixtures/opensource_reference/yendi_555_blinker/复刻说明.md)。
 
 （另归档了 Cyclone-92 TP4056 充电保护板作为布线风格对标样本，见 [对标报告](fixtures/opensource_reference/README.md)。）
 
