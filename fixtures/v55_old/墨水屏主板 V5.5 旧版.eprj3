@@ -1,0 +1,127 @@
+{
+  "name": "墨水屏主板 V5.5 旧版",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-20 17:29:04",
+  "updated_at": "2026-12-20 17:29:04",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "板壳配合检查竞赛样例：旧版主板（A 版）",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "7d6aac243ed7d236",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "45355e31976b559d": {
+        "uuid": "45355e31976b559d",
+        "title": "Board1",
+        "zIndex": 1
+      },
+      "578574809d9c8cda": {
+        "uuid": "578574809d9c8cda",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "fbab4524f9f078ad": {
+        "uuid": "fbab4524f9f078ad",
+        "name": "Schematic1",
+        "board": "45355e31976b559d",
+        "source": "",
+        "version": "1797758948775",
+        "updateTime": 1797758948775
+      },
+      "7d22144421959c1e": {
+        "uuid": "7d22144421959c1e",
+        "name": "Schematic1",
+        "board": "578574809d9c8cda",
+        "source": "",
+        "version": "1797758948138",
+        "updateTime": 1797758948138
+      }
+    },
+    "sheets": {
+      "e73337532331ec29": {
+        "uuid": "e73337532331ec29",
+        "title": "P1",
+        "schematic_uuid": "7d22144421959c1e",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797758948138",
+        "updateTime": 1797758948138
+      },
+      "f1e0c12b0cf4fd6d": {
+        "uuid": "f1e0c12b0cf4fd6d",
+        "title": "P1",
+        "schematic_uuid": "fbab4524f9f078ad",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797758948775",
+        "updateTime": 1797758948775
+      }
+    },
+    "pcbs": {
+      "579bbb04805dc3e8": {
+        "uuid": "579bbb04805dc3e8",
+        "title": "PCB1",
+        "board": "45355e31976b559d",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797758946727",
+        "updateTime": 1797758946727
+      },
+      "1cd155c8142e24fd": {
+        "uuid": "1cd155c8142e24fd",
+        "title": "PCB1_1",
+        "board": "578574809d9c8cda",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797758952232",
+        "updateTime": 1797758952232
+      }
+    },
+    "panels": {
+      "1020216563f4a95a": {
+        "uuid": "1020216563f4a95a",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "7d6aac243ed7d236",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

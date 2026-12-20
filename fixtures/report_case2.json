@@ -1,0 +1,214 @@
+{
+  "interface": "USB1",
+  "opening": {
+    "xmin": 42.5,
+    "xmax": 54.0,
+    "ymin": 42.2,
+    "ymax": 48.8
+  },
+  "clearance_min": 0.3,
+  "missing": [],
+  "checks": [
+    {
+      "kind": "interface",
+      "pcb": "old",
+      "designator": "USB1",
+      "status": "PASS",
+      "bbox": {
+        "xmin": 42.935,
+        "xmax": 53.585,
+        "ymin": 42.636,
+        "ymax": 48.354
+      },
+      "clearance": {
+        "left": 0.435,
+        "right": 0.415,
+        "bottom": 0.436,
+        "top": 0.446
+      },
+      "min_clearance": 0.415,
+      "min_side": "right"
+    },
+    {
+      "kind": "interface",
+      "pcb": "new",
+      "designator": "USB1",
+      "status": "FAIL",
+      "bbox": {
+        "xmin": 53.095,
+        "xmax": 63.745,
+        "ymin": 42.636,
+        "ymax": 48.354
+      },
+      "clearance": {
+        "left": 10.595,
+        "right": -9.745,
+        "bottom": 0.436,
+        "top": 0.446
+      },
+      "min_clearance": -9.745,
+      "min_side": "right"
+    },
+    {
+      "kind": "post",
+      "index": 0,
+      "post": [
+        5.08,
+        5.08
+      ],
+      "old": {
+        "hole_id": "bee7fffec13373f8",
+        "hole_center": [
+          5.08,
+          5.08
+        ],
+        "hole_d": [
+          3.2,
+          3.2
+        ],
+        "dx": 0.0,
+        "dy": 0.0,
+        "offset": 0.0,
+        "min_gap": 0.2,
+        "status": "PASS"
+      },
+      "new": {
+        "hole_id": "8c4739c49989a00d",
+        "hole_center": [
+          5.08,
+          5.08
+        ],
+        "hole_d": [
+          3.2,
+          3.2
+        ],
+        "dx": 0.0,
+        "dy": 0.0,
+        "offset": 0.0,
+        "min_gap": 0.2,
+        "status": "PASS"
+      }
+    },
+    {
+      "kind": "post",
+      "index": 1,
+      "post": [
+        91.44,
+        5.08
+      ],
+      "old": {
+        "hole_id": "ddf4fb1f05fb000f",
+        "hole_center": [
+          91.44,
+          5.08
+        ],
+        "hole_d": [
+          3.2,
+          3.2
+        ],
+        "dx": 0.0,
+        "dy": 0.0,
+        "offset": 0.0,
+        "min_gap": 0.2,
+        "status": "PASS"
+      },
+      "new": {
+        "hole_id": "d3431a44eb01630e",
+        "hole_center": [
+          91.44,
+          5.08
+        ],
+        "hole_d": [
+          3.2,
+          3.2
+        ],
+        "dx": 0.0,
+        "dy": 0.0,
+        "offset": 0.0,
+        "min_gap": 0.2,
+        "status": "PASS"
+      }
+    },
+    {
+      "kind": "post",
+      "index": 2,
+      "post": [
+        5.08,
+        44.45
+      ],
+      "old": {
+        "hole_id": "6557dd7503afb187",
+        "hole_center": [
+          5.08,
+          44.45
+        ],
+        "hole_d": [
+          3.2,
+          3.2
+        ],
+        "dx": 0.0,
+        "dy": -0.0,
+        "offset": 0.0,
+        "min_gap": 0.2,
+        "status": "PASS"
+      },
+      "new": {
+        "hole_id": "be9a64b3ec529c53",
+        "hole_center": [
+          5.08,
+          44.45
+        ],
+        "hole_d": [
+          3.2,
+          3.2
+        ],
+        "dx": 0.0,
+        "dy": -0.0,
+        "offset": 0.0,
+        "min_gap": 0.2,
+        "status": "PASS"
+      }
+    },
+    {
+      "kind": "post",
+      "index": 3,
+      "post": [
+        91.44,
+        44.45
+      ],
+      "old": {
+        "hole_id": "4b5cb7b489112427",
+        "hole_center": [
+          91.44,
+          44.45
+        ],
+        "hole_d": [
+          3.2,
+          3.2
+        ],
+        "dx": 0.0,
+        "dy": -0.0,
+        "offset": 0.0,
+        "min_gap": 0.2,
+        "status": "PASS"
+      },
+      "new": {
+        "hole_id": "a9e1462f9b0995ba",
+        "hole_center": [
+          91.44,
+          44.45
+        ],
+        "hole_d": [
+          3.2,
+          3.2
+        ],
+        "dx": 0.0,
+        "dy": -0.0,
+        "offset": 0.0,
+        "min_gap": 0.2,
+        "status": "PASS"
+      }
+    }
+  ],
+  "overall": "FAIL"
+}

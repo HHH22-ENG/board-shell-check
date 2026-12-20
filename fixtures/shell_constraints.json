@@ -1,0 +1,11 @@
+{
+  "interface": "USB1",
+  "opening": {"xmin": 42.5, "xmax": 54.0, "ymin": 42.2, "ymax": 48.8},
+  "clearance_min": 0.3,
+  "posts": [
+    {"x": 5.08, "y": 5.08, "radius": 1.4, "tol": 0.25},
+    {"x": 91.44, "y": 5.08, "radius": 1.4, "tol": 0.25},
+    {"x": 5.08, "y": 44.45, "radius": 1.4, "tol": 0.25},
+    {"x": 91.44, "y": 44.45, "radius": 1.4, "tol": 0.25}
+  ]
+}
