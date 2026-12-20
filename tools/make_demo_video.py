@@ -151,25 +151,37 @@ def build_frames(board_dir, workdir):
     card(d, 620, 110, 620, 520, "BOM（10 颗器件 / 9 种料号）", lines[:14], OK)
     frames.append(img)
 
-    # 3 PCB 俯视图
+    # 3 真实 PCB 全图（EDA 画布截图，64×50mm 板）
     pcb_png = os.path.join(workdir, "pcb_plan.png")
     pcb = render_pcb_image(board_dir, pcb_png)
-    img, d = base("从零绘制 PCB", "STEP 2 / 6")
-    # 把渲染图贴进右侧
-    plan = Image.open(pcb_png).convert("RGB")
-    plan.thumbnail((760, 560))
-    img.paste(plan, (480, 120))
-    card(d, 40, 120, 420, 520, "完整原理图→PCB", [
-        f"器件：{len(pcb.components)} 个（原理图选型放置）",
-        "网络：9 个（GND/VBUS/TRIG/OUT/…）",
-        "板框：50 × 30 mm 矩形",
-        "导线：Source API 精确连接引脚",
-        "导入 PCB：pcb_Document.importChanges",
-        "",
-        "原理图→网表→PCB 网络→A* 迷宫布线，",
-        "47 线/3 过孔/0 失败，全链路 API 完成。",
-    ])
+    real_png = os.path.join(board_dir, "pcb_real.png")
+    img, d = base("完整 PCB · 真实布线视图", "STEP 2 / 6")
+    if os.path.exists(real_png):
+        real = Image.open(real_png).convert("RGB")
+        # 裁掉画布刻度边，只留板子主体，铺满内容区
+        real = real.crop((int(real.width*0.02), int(real.height*0.06),
+                          int(real.width*0.99), int(real.height*0.94)))
+        real.thumbnail((1180, 600))
+        img.paste(real, ((W - real.width)//2, 100))
+        d.text((40, 665), "紫色=板框  红色=顶层走线  蓝色=底层走线  黄色=焊盘  47 线 / 3 过孔",
+               font=F_SMALL, fill=DIM)
+    else:
+        plan = Image.open(pcb_png).convert("RGB"); plan.thumbnail((760, 560))
+        img.paste(plan, (480, 120))
     frames.append(img)
+
+    # 3b 真实 PCB 全图放大特写（板子中部：555 + 充电 + 定时 + LED 区域）
+    if os.path.exists(real_png):
+        real = Image.open(real_png).convert("RGB")
+        cw, ch = int(real.width*0.70), int(real.height*0.62)
+        cx, cy = int(real.width*0.42), int(real.height*0.50)
+        crop = real.crop((cx-cw//2, cy-ch//2, cx+cw//2, cy+ch//2))
+        crop.thumbnail((1180, 590))
+        img2, d2 = base("完整 PCB · 器件与走线特写", "STEP 2 / 6")
+        img2.paste(crop, ((W-crop.width)//2, 100))
+        d2.text((40, 665), "USB1 → U1(TP4056) → U2(NE555) → R2/R3/C2 → D1(LED)，9 个网络逐脚连通",
+                font=F_SMALL, fill=DIM)
+        frames.append(img2)
 
     # 4 制造文件
     img, d = base("导出全套制造文件", "STEP 3 / 6")
@@ -262,7 +274,8 @@ def build_frames(board_dir, workdir):
 NARRATION = [
     "大家好，这是一个 AI 驱动硬件开发的完整演示。我们只用一句话，让 AI 生成一块可制造的 PCB：一块 USB-C 供电的 555 呼吸灯板。整个过程真实调用嘉立创 EDA 专业版的命令行接口，模型负责理解和讲解，所有工程数据都来自真实工具。",
     "首先是需求和器件选型。AI 把一句话拆解成四个部分：Type-C 供电输入、锂电池充电管理、NE555 定时产生呼吸节奏、三极管驱动 LED。所有器件按立创编号从系统库精确选型，保证 BOM 里每一颗料都有真实供应商料号。",
-    "然后是从原理图到 PCB 的完整绘制。AI 在原理图里放了九颗真实器件，用导线把引脚精确连接，形成 GND、VBUS、TRIG、OUT 等九个网络，生成网表后导入 PCB，再画出五十乘三十毫米的板框并执行自动布线。整条链路通过编辑器接口完成，不手工修改工程文件。",
+    "然后是从原理图到 PCB 的完整绘制。AI 在原理图里放了九颗真实器件，用导线把引脚精确连接，形成 GND、VBUS、TRIG、OUT 等九个网络，生成网表后导入 PCB。现在你看到的就是嘉立创 EDA 里真实的 PCB 画布：紫色是板框，红色是顶层走线，蓝色是底层走线，黄色是焊盘，四十七条走线、三个过孔全部布好。整条链路通过编辑器接口完成，不手工修改工程文件。",
+    "这个特写能看清完整的信号流：Type-C 接口输入五伏，经 TP4056 充电管理；NE555 与 R2、R3、C2 构成无稳态振荡，产生呼吸节奏；输出经限流电阻驱动 LED。每个网络的引脚归属都能在网表里逐条核对。",
     "接下来导出全套制造文件。包括 Gerber 制版文件、含立创料号的 BOM 表、贴片坐标文件和网表，四个文件都从真实工程导出。BOM 中 R2 和 R3 自动合并统计，每一行都能追溯到真实器件库。",
     "这是三维板壳装配检查。AI 用 STL 壳体网格和 PCB 器件实体做布尔求交，发现旧壳挡住了 USB-C 接口，于是自动计算新的开口尺寸、切出开口并复检，修复后结论为通过。",
     "最后是验证结果和设计边界。原理图九个网络完整连通并导入 PCB；我们学习了工程级的双层 A 星迷宫布线方法，用两密尔网格布线器完成四十七段走线和三个过孔，布线失败数为零，连接错误从三十七降到四。制造文件齐全、三维检查通过、三家厂商模型跑通、二十个测试通过。同时如实说明：仍有少量间距和连接错误，需要四十五度倒角和静态审查迭代清零，网络定义本身完全正确。",

@@ -15,9 +15,15 @@
 5. **自动讲解视频**：7 场景 1280×720 H.264+AAC 视频，画面来自真实产物，语音由 edge-tts 中文合成，`python tools/make_demo_video.py` 一键生成。
 6. **可视化报告**：2D 俯视图 + 3D 装配图 PNG，数值可逐项追溯到工程记录。
 
+## 真实 PCB 全图
+
+下图是从嘉立创 EDA 专业版画布直接截取的真实 PCB（紫色板框、红色顶层走线、蓝色底层走线、黄色焊盘，47 线 / 3 过孔 / 9 网络）：
+
+![完整 PCB 布线视图](fixtures/breathing_full/pcb_real.png)
+
 ## 演示视频
 
-`docs/board_demo.mp4`（约 1 分 30 秒，带中文讲解）：从需求→选型→画板→制造文件→3D 检查→验证边界→总结。
+`docs/board_demo.mp4`（8 场景，带中文讲解）：从需求→选型→真实 PCB 全图与特写→制造文件→3D 检查→验证边界→总结。视频中的 PCB 画面就是上面这张 EDA 真实截图。
 
 另有 `docs/demo.mp4`（接口移位案例）与 `docs/demo_ask_user.mp4`（缺尺寸追问案例）。
 
