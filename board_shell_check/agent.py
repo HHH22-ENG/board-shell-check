@@ -35,8 +35,12 @@ SYSTEM_PROMPT = """你是嘉立创 EDA 板壳配合检查助手，面向 PCB 改
    {"interface": "USB1", "opening": {"xmin":..,"xmax":..,"ymin":..,"ymax":..}, "clearance_min": 0.3,
     "posts": [{"x":..,"y":..,"radius":..,"tol":..}]}
    opening/posts 坐标单位 mm，板级坐标。
+另外提供三维装配工具（需要用户给出壳体 STL 路径）：
+3. check_3d(project_dir, shell_stl, standoff, direction, interface_height, clearance)：用壳体 STL 网格与器件实体做布尔交，检查器件干涉与板边接口插拔通道是否被壳体挡住。
+4. fix_shell_3d(project_dir, shell_stl, out_stl, standoff, direction, interface_height, clearance)：针对被挡的接口插拔通道，自动在壳体上切出正确开口，导出修复后 STL 并复检，返回修复前后结论。
 规则：
 - 所有数值必须来自工具返回结果，绝不自己编造或估算。
+- 如果用户给出了壳体 STL 路径，优先调用 check_3d 做三维装配检查；发现接口被挡时，调用 fix_shell_3d 生成修复后 STL 并复检，把前后结论都告诉用户。
 - 如果 check_shell 返回 missing 非空，先向用户报告已经能确定的部分，再用 ask_user 逐项追问缺失字段；拿到回答后把回答合并进 shell 再调用 check_shell。
 - 最终用中文简洁汇报：总体结论、受影响的位置/方向/尺寸、哪些可以保留、下一步建议。
 - 工具只读，不修改任何工程文件。"""
@@ -82,6 +86,45 @@ TOOLS = [
             },
         },
     },
+    {
+        "type": "function",
+        "function": {
+            "name": "check_3d",
+            "description": "三维装配检查：STL 壳体 vs PCB 器件实体，检查器件干涉与板边接口插拔通道是否被壳体挡住",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "project_dir": {"type": "string"},
+                    "shell_stl": {"type": "string"},
+                    "standoff": {"type": "number"},
+                    "direction": {"type": "string"},
+                    "interface_height": {"type": "number"},
+                    "clearance": {"type": "number"},
+                },
+                "required": ["project_dir", "shell_stl"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "fix_shell_3d",
+            "description": "针对三维检查中被挡的接口插拔通道，自动在壳体上切出正确开口，导出修复后 STL 并复检",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "project_dir": {"type": "string"},
+                    "shell_stl": {"type": "string"},
+                    "standoff": {"type": "number"},
+                    "direction": {"type": "string"},
+                    "interface_height": {"type": "number"},
+                    "clearance": {"type": "number"},
+                    "out_stl": {"type": "string"},
+                },
+                "required": ["project_dir", "shell_stl", "out_stl"],
+            },
+        },
+    },
 ]
 
 
@@ -117,7 +160,8 @@ class LLMClient:
 
 class ShellCheckAgent:
     def __init__(self, client: LLMClient, old_dir: str, new_dir: str, shell: Dict[str, Any],
-                 answers: Optional[List[str]] = None, interactive: bool = False, max_turns: int = 10):
+                 answers: Optional[List[str]] = None, interactive: bool = False, max_turns: int = 10,
+                 prompt: Optional[str] = None):
         self.client = client
         self.old_dir = old_dir
         self.new_dir = new_dir
@@ -125,6 +169,7 @@ class ShellCheckAgent:
         self.answers = list(answers or [])
         self.interactive = interactive
         self.max_turns = max_turns
+        self.prompt = prompt
         self.transcript: List[Dict[str, Any]] = []
         self.tool_log: List[Dict[str, Any]] = []
 
@@ -160,6 +205,34 @@ class ShellCheckAgent:
             return self.answers.pop(0)
         return "（用户未提供）"
 
+    def _tool_check_3d(self, project_dir: str, shell_stl: str, standoff: float = 2.0,
+                       direction: str = "+y", interface_height: Optional[float] = None,
+                       clearance: float = 0.3) -> Dict[str, Any]:
+        from .shell3d import load_shell, check_3d, render_3d_report
+        pcb = load_pcb(project_dir)
+        shell = load_shell(shell_stl)
+        result = check_3d(pcb, shell, standoff=standoff, interface_dir=direction,
+                          interface_height=interface_height, clearance_min=clearance)
+        result["report_md"] = render_3d_report(result)
+        return result
+
+    def _tool_fix_3d(self, project_dir: str, shell_stl: str, out_stl: str,
+                     standoff: float = 2.0, direction: str = "+y",
+                     interface_height: Optional[float] = None, clearance: float = 0.3) -> Dict[str, Any]:
+        from .shell3d import load_shell, check_3d, propose_fix, render_3d_report
+        pcb = load_pcb(project_dir)
+        shell = load_shell(shell_stl)
+        result = check_3d(pcb, shell, standoff=standoff, interface_dir=direction,
+                          interface_height=interface_height, clearance_min=clearance)
+        fix = propose_fix(pcb, shell, result, standoff=standoff, clearance_min=clearance,
+                          interface_dir=direction, interface_height=interface_height)
+        fixed = fix["fixed_shell"]
+        after = check_3d(pcb, fixed, standoff=standoff, interface_dir=direction,
+                         interface_height=interface_height, clearance_min=clearance)
+        fixed.export(out_stl)
+        return {"proposals": fix["proposals"], "after": after, "out_stl": out_stl,
+                "report_md": render_3d_report(after)}
+
     def _dispatch(self, name: str, args: Dict[str, Any]) -> Any:
         if name == "inspect_project":
             return self._tool_inspect(args["project_dir"])
@@ -167,13 +240,21 @@ class ShellCheckAgent:
             return self._tool_check(args["old_dir"], args["new_dir"], args["shell"])
         if name == "ask_user":
             return self._tool_ask(args["question"])
+        if name == "check_3d":
+            return self._tool_check_3d(args["project_dir"], args["shell_stl"],
+                                       args.get("standoff", 2.0), args.get("direction", "+y"),
+                                       args.get("interface_height"), args.get("clearance", 0.3))
+        if name == "fix_shell_3d":
+            return self._tool_fix_3d(args["project_dir"], args["shell_stl"], args["out_stl"],
+                                     args.get("standoff", 2.0), args.get("direction", "+y"),
+                                     args.get("interface_height"), args.get("clearance", 0.3))
         return {"error": f"unknown tool: {name}"}
 
     # ---- 主循环 ----
     def run(self) -> Dict[str, Any]:
         messages: List[Dict[str, Any]] = [
             {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": (
+            {"role": "user", "content": self.prompt or (
                 f"请检查这次改版后旧壳哪些位置需要调整。旧版工程目录：{self.old_dir}；"
                 f"改版工程目录：{self.new_dir}；已知壳体约束：{json.dumps(self.shell, ensure_ascii=False)}"
             )},
@@ -227,6 +308,7 @@ def main(argv=None) -> int:
     parser.add_argument("--shell", required=True, help="壳体约束 JSON 文件路径")
     parser.add_argument("--answers", help="预设回答的 JSON 数组（非交互模式）")
     parser.add_argument("--answers-file", help="预设回答的 JSON 数组文件（非交互模式）")
+    parser.add_argument("--prompt", help="覆盖默认用户问题（例如要求做三维检查）")
     parser.add_argument("--model", help="覆盖 BSC_MODEL")
     parser.add_argument("--transcript", help="把完整对话与工具日志写入该 JSON 文件")
     args = parser.parse_args(argv)
@@ -241,7 +323,7 @@ def main(argv=None) -> int:
         answers = json.loads(args.answers)
     interactive = not (args.answers or args.answers_file)
     agent = ShellCheckAgent(_client_from_env(args.model), args.old, args.new, shell,
-                            answers=answers, interactive=interactive)
+                            answers=answers, interactive=interactive, prompt=args.prompt)
     out = agent.run()
     print("\n" + out["final"])
     if args.transcript:

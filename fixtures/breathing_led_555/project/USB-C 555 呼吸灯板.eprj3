@@ -1,0 +1,127 @@
+{
+  "name": "USB-C 555 呼吸灯板",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-20 19:00:46",
+  "updated_at": "2026-12-20 19:00:46",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "AI 全流程：Type-C 供电 + TP4056 充电 + NE555 呼吸灯 + LED 驱动",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "ea1e85b2ba9d221a",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "fca6a27df6525435": {
+        "uuid": "fca6a27df6525435",
+        "title": "Board1",
+        "zIndex": 1
+      },
+      "2dedf32c071c6a85": {
+        "uuid": "2dedf32c071c6a85",
+        "title": "Board2",
+        "zIndex": 2
+      }
+    },
+    "schematics": {
+      "add9ac4959c128bb": {
+        "uuid": "add9ac4959c128bb",
+        "name": "Schematic1",
+        "board": "fca6a27df6525435",
+        "source": "",
+        "version": "1797764459568",
+        "updateTime": 1797764459568
+      },
+      "814fb34eff59cb7e": {
+        "uuid": "814fb34eff59cb7e",
+        "name": "Schematic2",
+        "board": "2dedf32c071c6a85",
+        "source": "",
+        "version": "1797764460260",
+        "updateTime": 1797764460260
+      }
+    },
+    "sheets": {
+      "185c3fd6b621bfd0": {
+        "uuid": "185c3fd6b621bfd0",
+        "title": "P1",
+        "schematic_uuid": "add9ac4959c128bb",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797764459568",
+        "updateTime": 1797764459568
+      },
+      "ec4cfd4966b64ea7": {
+        "uuid": "ec4cfd4966b64ea7",
+        "title": "P1",
+        "schematic_uuid": "814fb34eff59cb7e",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797764460260",
+        "updateTime": 1797764460260
+      }
+    },
+    "pcbs": {
+      "570c2199c287f3d1": {
+        "uuid": "570c2199c287f3d1",
+        "title": "PCB1",
+        "board": "fca6a27df6525435",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797764476552",
+        "updateTime": 1797764476552
+      },
+      "2c8b5e0c659c706c": {
+        "uuid": "2c8b5e0c659c706c",
+        "title": "PCB1_1",
+        "board": "2dedf32c071c6a85",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797764458849",
+        "updateTime": 1797764458849
+      }
+    },
+    "panels": {
+      "866235fb7f8e6c48": {
+        "uuid": "866235fb7f8e6c48",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "ea1e85b2ba9d221a",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

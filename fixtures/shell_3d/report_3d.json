@@ -1,0 +1,122 @@
+{
+  "standoff": 2.0,
+  "shell_bounds": [
+    [
+      -4.0,
+      -4.0,
+      -2.5
+    ],
+    [
+      100.52,
+      53.53,
+      14.0
+    ]
+  ],
+  "shell_volume": 26009.487,
+  "component_interferences": [],
+  "mating_corridors": [
+    {
+      "designator": "USB1",
+      "direction": "+y",
+      "corridor_bbox": {
+        "xmin": 52.795,
+        "ymin": 45.495,
+        "zmin": 2.0,
+        "xmax": 64.045,
+        "ymax": 108.354,
+        "zmax": 6.5
+      },
+      "blocked_volume_mm3": 113.008,
+      "status": "BLOCKED",
+      "blocked_bbox": {
+        "xmin": 54.0,
+        "xmax": 64.045,
+        "ymin": 51.03,
+        "ymax": 53.53,
+        "zmin": 2.0,
+        "zmax": 6.5
+      },
+      "blocked_span_mm": 10.045
+    }
+  ],
+  "board_fit": {
+    "board_bbox": {
+      "xmin": 0.0,
+      "xmax": 96.52,
+      "ymin": 0.0,
+      "ymax": 49.53
+    },
+    "shell_bbox": {
+      "xmin": -4.0,
+      "xmax": 100.52,
+      "ymin": -4.0,
+      "ymax": 53.53
+    },
+    "inside": true
+  },
+  "overall": "FAIL",
+  "fix": {
+    "proposals": [
+      {
+        "designator": "USB1",
+        "action": "enlarge_opening",
+        "opening_after": {
+          "xmin": 52.795,
+          "xmax": 64.045,
+          "ymin": 42.336,
+          "ymax": 48.654
+        },
+        "blocked_volume_before_mm3": 113.008
+      }
+    ],
+    "after": {
+      "standoff": 2.0,
+      "shell_bounds": [
+        [
+          -4.0,
+          -4.0,
+          -2.5
+        ],
+        [
+          100.52,
+          53.53,
+          14.0
+        ]
+      ],
+      "shell_volume": 25850.544,
+      "component_interferences": [],
+      "mating_corridors": [
+        {
+          "designator": "USB1",
+          "direction": "+y",
+          "corridor_bbox": {
+            "xmin": 52.795,
+            "ymin": 45.495,
+            "zmin": 2.0,
+            "xmax": 64.045,
+            "ymax": 108.354,
+            "zmax": 6.5
+          },
+          "blocked_volume_mm3": 0.0,
+          "status": "CLEAR"
+        }
+      ],
+      "board_fit": {
+        "board_bbox": {
+          "xmin": 0.0,
+          "xmax": 96.52,
+          "ymin": 0.0,
+          "ymax": 49.53
+        },
+        "shell_bbox": {
+          "xmin": -4.0,
+          "xmax": 100.52,
+          "ymin": -4.0,
+          "ymax": 53.53
+        },
+        "inside": true
+      },
+      "overall": "PASS"
+    }
+  }
+}

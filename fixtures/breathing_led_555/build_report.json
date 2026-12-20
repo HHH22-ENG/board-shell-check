@@ -1,0 +1,154 @@
+{
+  "out_dir": "fixtures\\breathing_led_555",
+  "steps": [
+    {
+      "step": "create_project",
+      "uuid": "eb70880e7e58e7242eb19474c89480b86c3ad9628ec951327a5be49257322e58"
+    },
+    {
+      "step": "open_project",
+      "value": {
+        "boardCount": 2,
+        "pcbUuid": "570c2199c287f3d1",
+        "boardName": "Board1"
+      }
+    },
+    {
+      "step": "place_components",
+      "value": [
+        {
+          "des": "USB1",
+          "lcsc": "C165948",
+          "name": "TYPE-C-31-M-12",
+          "x": 300,
+          "y": 250,
+          "error": null,
+          "pads": 20
+        },
+        {
+          "des": "U1",
+          "lcsc": "C16581",
+          "name": "TP4056-42-ESOP8",
+          "x": 620,
+          "y": 250,
+          "error": null,
+          "pads": 9
+        },
+        {
+          "des": "U2",
+          "lcsc": "C695838",
+          "name": "NE555DR",
+          "x": 940,
+          "y": 250,
+          "error": null,
+          "pads": 8
+        },
+        {
+          "des": "Q1",
+          "lcsc": "C2150",
+          "name": "SS8050",
+          "x": 1260,
+          "y": 250,
+          "error": null,
+          "pads": 3
+        },
+        {
+          "des": "D1",
+          "lcsc": "C2286",
+          "name": "KT-0603R",
+          "x": 1580,
+          "y": 250,
+          "error": null,
+          "pads": 2
+        },
+        {
+          "des": "C1",
+          "lcsc": "C14663",
+          "name": "CC0603KRX7R9BB104",
+          "x": 300,
+          "y": 630,
+          "error": null,
+          "pads": 2
+        },
+        {
+          "des": "C2",
+          "lcsc": "C1523",
+          "name": "0402B102K500NT",
+          "x": 620,
+          "y": 630,
+          "error": null,
+          "pads": 2
+        },
+        {
+          "des": "R1",
+          "lcsc": "C21190",
+          "name": "0603WAF1001T5E",
+          "x": 940,
+          "y": 630,
+          "error": null,
+          "pads": 2
+        },
+        {
+          "des": "R2",
+          "lcsc": "C25804",
+          "name": "0603WAF1002T5E",
+          "x": 1260,
+          "y": 630,
+          "error": null,
+          "pads": 2
+        },
+        {
+          "des": "R3",
+          "lcsc": "C25804",
+          "name": "0603WAF1002T5E",
+          "x": 1580,
+          "y": 630,
+          "error": null,
+          "pads": 2
+        }
+      ]
+    },
+    {
+      "step": "outline_tracks_silk",
+      "value": {
+        "outline": "78e527d4fd015d5a",
+        "tracks": [
+          "e32dfbf828492d5b",
+          "e3ce689c38779f18",
+          "d2066d36e2a0f417"
+        ]
+      }
+    },
+    {
+      "step": "save_drc",
+      "value": {
+        "saved": true,
+        "drc": false,
+        "err": null
+      }
+    },
+    {
+      "step": "export_gerber",
+      "ok": true,
+      "size": 36480
+    },
+    {
+      "step": "export_bom",
+      "ok": true,
+      "size": 9988
+    },
+    {
+      "step": "export_pnp",
+      "ok": true,
+      "size": 10752
+    },
+    {
+      "step": "export_netlist",
+      "ok": true,
+      "size": 32844
+    }
+  ],
+  "project_uuid": "eb70880e7e58e7242eb19474c89480b86c3ad9628ec951327a5be49257322e58",
+  "pcb_uuid": "570c2199c287f3d1",
+  "manufacture_dir": "fixtures\\breathing_led_555\\manufacture"
+}
