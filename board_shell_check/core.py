@@ -161,10 +161,35 @@ class Epcb2Parser:
 
     @staticmethod
     def _parse_path(path: List[Any]) -> List[Tuple[float, float]]:
+        """解析 POLY 的 path 数组，转为板框顶点列表（mm）。
+
+        支持两种写法：
+        * 折线：`[x, y, "L", x, y, ...]`
+        * 矩形：`["R", x, y, w, h, rot?, radius?]`（本仓库参考工程 4.1.128 实测）
+        """
         pts: List[Tuple[float, float]] = []
         i, n = 0, len(path)
         while i < n:
             v = path[i]
+            if isinstance(v, str) and v.upper() == "R" and i + 4 < n:
+                x, y, w, h = (float(path[i + 1 + k]) for k in range(4))
+                rect = [
+                    (x * MIL_TO_MM, y * MIL_TO_MM),
+                    ((x + w) * MIL_TO_MM, y * MIL_TO_MM),
+                    ((x + w) * MIL_TO_MM, (y + h) * MIL_TO_MM),
+                    (x * MIL_TO_MM, (y + h) * MIL_TO_MM),
+                ]
+                # R 后面可能还有圆角/旋转参数，直接跳过到下一个非数值命令
+                j = i + 5
+                while j < n and isinstance(path[j], (int, float)):
+                    j += 1
+                if not pts:
+                    pts.extend(rect)
+                    pts.append(rect[0])
+                else:
+                    pts.extend(rect)
+                i = j
+                continue
             if isinstance(v, (int, float)) and i + 1 < n and isinstance(path[i + 1], (int, float)):
                 pts.append((float(v) * MIL_TO_MM, float(path[i + 1]) * MIL_TO_MM))
                 i += 2

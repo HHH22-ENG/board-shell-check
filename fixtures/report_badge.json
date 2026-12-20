@@ -1,0 +1,54 @@
+{
+  "interface": "J1",
+  "opening": {
+    "xmin": 42.5,
+    "xmax": 54.0,
+    "ymin": -48.8,
+    "ymax": -42.2
+  },
+  "clearance_min": 0.3,
+  "missing": [],
+  "checks": [
+    {
+      "kind": "interface",
+      "pcb": "old",
+      "designator": "J1",
+      "status": "PASS",
+      "bbox": {
+        "xmin": 42.985,
+        "xmax": 53.535,
+        "ymin": -48.365,
+        "ymax": -42.74
+      },
+      "clearance": {
+        "left": 0.485,
+        "right": 0.465,
+        "bottom": 0.435,
+        "top": 0.54
+      },
+      "min_clearance": 0.435,
+      "min_side": "bottom"
+    },
+    {
+      "kind": "interface",
+      "pcb": "new",
+      "designator": "J1",
+      "status": "FAIL",
+      "bbox": {
+        "xmin": 53.145,
+        "xmax": 63.695,
+        "ymin": -48.365,
+        "ymax": -42.74
+      },
+      "clearance": {
+        "left": 10.645,
+        "right": -9.695,
+        "bottom": 0.435,
+        "top": 0.54
+      },
+      "min_clearance": -9.695,
+      "min_side": "right"
+    }
+  ],
+  "overall": "FAIL"
+}

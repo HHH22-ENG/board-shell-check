@@ -1,0 +1,771 @@
+{
+  "final": "## 板壳配合检查结论：**FAIL**（总体不通过）\n\n### 需要调整的位置\n**只有一处：旧壳上 USB1 的开口**（需要沿 X 方向移动或扩大）\n\n| 项目 | 旧版 USB1 | 改版 USB1 |\n|---|---|---|\n| 焊盘外廓 X | 42.935 → 53.585 mm | 53.095 → 63.745 mm |\n| 焊盘外廓 Y | 42.636 → 48.354 mm | 42.636 → 48.354 mm |\n| 旧壳开口 X[42.5, 54.0] 的余量 | 左 0.435、右 0.415、下 0.436、上 0.446，**PASS** | 左 10.595、**右 −9.745**、下 0.436、上 0.446，**FAIL** |\n\n- 方向与尺寸：改版中 USB1 沿 X 方向平移了 **+10.16 mm**（Y 方向和旋转角未变），因此它的右端（63.745 mm）已经**超出旧壳开口右边界（54.0 mm）9.745 mm**，而左侧空出 10.595 mm。这是开口位置与器件干涉的问题，并非余量偏小。\n- Y 方向无需改动：下余量 0.436 mm、上余量 0.446 mm，都大于 0.3 mm 的要求。\n\n### 可以保留的部分\n- **4 根定位柱与安装孔：全部 PASS**，两版偏移量均为 0.0 mm、最小间隙均为 0.2 mm（在 tol 0.25 内）——旧壳的柱位和孔位完全不需要改。\n- **板框（96.52 × 49.53 mm）两版一致**，壳体腔体与外形不需要改。\n- **C1（22.86, 22.86）未变**，不影响壳体。\n- 开口的 **Y 向尺寸（42.2 ~ 48.8）可继续沿用**。\n\n### 下一步建议\n1. 若壳体可改：把 USB1 开口整体沿 +X 方向平移 10.16 mm（即开口 X 改为约 52.66 ~ 64.16 mm，按旧壳开口尺寸等量平移），这样左、右余量会回到约 0.435 mm 和 0.415 mm，与旧版一致，满足 0.3 mm 要求；也可保持开口不动、仅把 X 向加大，但左侧会留下 10.6 mm 空档，外观上不理想。\n2. 若壳体不能动：需把 PCB 上 USB1 移回 X ≈ 48.26 mm（或改用线材或柔性连接），否则装配时 USB-C 插不进开口。\n3. 定稿前建议用改后的开口矩形再调用一次 check_shell 复算，确认 USB1 四个方向余量均 ≥ 0.3 mm。\n4. 以上开口新坐标是按 10.16 mm 平移推算的建议值，请以你实际结构图为准。",
+  "tool_log": [
+    {
+      "tool": "inspect_project",
+      "args": {
+        "project_dir": "fixtures/v55_old"
+      },
+      "ok": true,
+      "result": {
+        "source": "fixtures/v55_old\\pcb\\PCB1_1.epcb2",
+        "components": [
+          {
+            "designator": "USB1",
+            "footprint": "USB-C_SMD-TYPE-C-31-M-12",
+            "x": 48.26,
+            "y": 45.72,
+            "rotation": 0.0,
+            "pads": 20,
+            "bbox": {
+              "xmin": 42.93489,
+              "xmax": 53.58510999999999,
+              "ymin": 42.6359066,
+              "ymax": 48.3541197
+            }
+          },
+          {
+            "designator": "C1",
+            "footprint": "C0402",
+            "x": 22.86,
+            "y": 22.86,
+            "rotation": 0.0,
+            "pads": 2,
+            "bbox": {
+              "xmin": 21.9198698,
+              "xmax": 23.800130199999998,
+              "ymin": 22.589997999999998,
+              "ymax": 23.130002
+            }
+          }
+        ],
+        "holes": [
+          {
+            "x": 5.08,
+            "y": 5.08,
+            "hole": [
+              3.2,
+              3.2
+            ]
+          },
+          {
+            "x": 91.44,
+            "y": 5.08,
+            "hole": [
+              3.2,
+              3.2
+            ]
+          },
+          {
+            "x": 5.08,
+            "y": 44.45,
+            "hole": [
+              3.2,
+              3.2
+            ]
+          },
+          {
+            "x": 91.44,
+            "y": 44.45,
+            "hole": [
+              3.2,
+              3.2
+            ]
+          }
+        ],
+        "outline": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            49.53
+          ],
+          [
+            96.52,
+            49.53
+          ],
+          [
+            96.52,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    },
+    {
+      "tool": "inspect_project",
+      "args": {
+        "project_dir": "fixtures/v55_new"
+      },
+      "ok": true,
+      "result": {
+        "source": "fixtures/v55_new\\pcb\\PCB1_1.epcb2",
+        "components": [
+          {
+            "designator": "USB1",
+            "footprint": "USB-C_SMD-TYPE-C-31-M-12",
+            "x": 58.42,
+            "y": 45.72,
+            "rotation": 0.0,
+            "pads": 20,
+            "bbox": {
+              "xmin": 53.09489,
+              "xmax": 63.74510999999999,
+              "ymin": 42.6359066,
+              "ymax": 48.3541197
+            }
+          },
+          {
+            "designator": "C1",
+            "footprint": "C0402",
+            "x": 22.86,
+            "y": 22.86,
+            "rotation": 0.0,
+            "pads": 2,
+            "bbox": {
+              "xmin": 21.9198698,
+              "xmax": 23.800130199999998,
+              "ymin": 22.589997999999998,
+              "ymax": 23.130002
+            }
+          }
+        ],
+        "holes": [
+          {
+            "x": 5.08,
+            "y": 5.08,
+            "hole": [
+              3.2,
+              3.2
+            ]
+          },
+          {
+            "x": 91.44,
+            "y": 5.08,
+            "hole": [
+              3.2,
+              3.2
+            ]
+          },
+          {
+            "x": 5.08,
+            "y": 44.45,
+            "hole": [
+              3.2,
+              3.2
+            ]
+          },
+          {
+            "x": 91.44,
+            "y": 44.45,
+            "hole": [
+              3.2,
+              3.2
+            ]
+          }
+        ],
+        "outline": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            49.53
+          ],
+          [
+            96.52,
+            49.53
+          ],
+          [
+            96.52,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    },
+    {
+      "tool": "check_shell",
+      "args": {
+        "old_dir": "fixtures/v55_old",
+        "new_dir": "fixtures/v55_new",
+        "shell": {
+          "interface": "USB1",
+          "clearance_min": 0.3,
+          "posts": [
+            {
+              "x": 5.08,
+              "y": 5.08,
+              "radius": 1.4,
+              "tol": 0.25
+            },
+            {
+              "x": 91.44,
+              "y": 5.08,
+              "radius": 1.4,
+              "tol": 0.25
+            },
+            {
+              "x": 5.08,
+              "y": 44.45,
+              "radius": 1.4,
+              "tol": 0.25
+            },
+            {
+              "x": 91.44,
+              "y": 44.45,
+              "radius": 1.4,
+              "tol": 0.25
+            }
+          ]
+        }
+      },
+      "ok": true,
+      "result": {
+        "interface": "USB1",
+        "opening": null,
+        "clearance_min": 0.3,
+        "missing": [
+          "opening（旧壳开口矩形 xmin/xmax/ymin/ymax，单位 mm）"
+        ],
+        "checks": [
+          {
+            "kind": "interface",
+            "pcb": "both",
+            "designator": "USB1",
+            "status": "NEEDS_INFO",
+            "message": "缺少旧壳开口尺寸，补齐 opening 后重新计算"
+          },
+          {
+            "kind": "post",
+            "index": 0,
+            "post": [
+              5.08,
+              5.08
+            ],
+            "old": {
+              "hole_id": "bee7fffec13373f8",
+              "hole_center": [
+                5.08,
+                5.08
+              ],
+              "hole_d": [
+                3.2,
+                3.2
+              ],
+              "dx": 0.0,
+              "dy": 0.0,
+              "offset": 0.0,
+              "min_gap": 0.2,
+              "status": "PASS"
+            },
+            "new": {
+              "hole_id": "8c4739c49989a00d",
+              "hole_center": [
+                5.08,
+                5.08
+              ],
+              "hole_d": [
+                3.2,
+                3.2
+              ],
+              "dx": 0.0,
+              "dy": 0.0,
+              "offset": 0.0,
+              "min_gap": 0.2,
+              "status": "PASS"
+            }
+          },
+          {
+            "kind": "post",
+            "index": 1,
+            "post": [
+              91.44,
+              5.08
+            ],
+            "old": {
+              "hole_id": "ddf4fb1f05fb000f",
+              "hole_center": [
+                91.44,
+                5.08
+              ],
+              "hole_d": [
+                3.2,
+                3.2
+              ],
+              "dx": 0.0,
+              "dy": 0.0,
+              "offset": 0.0,
+              "min_gap": 0.2,
+              "status": "PASS"
+            },
+            "new": {
+              "hole_id": "d3431a44eb01630e",
+              "hole_center": [
+                91.44,
+                5.08
+              ],
+              "hole_d": [
+                3.2,
+                3.2
+              ],
+              "dx": 0.0,
+              "dy": 0.0,
+              "offset": 0.0,
+              "min_gap": 0.2,
+              "status": "PASS"
+            }
+          },
+          {
+            "kind": "post",
+            "index": 2,
+            "post": [
+              5.08,
+              44.45
+            ],
+            "old": {
+              "hole_id": "6557dd7503afb187",
+              "hole_center": [
+                5.08,
+                44.45
+              ],
+              "hole_d": [
+                3.2,
+                3.2
+              ],
+              "dx": 0.0,
+              "dy": -0.0,
+              "offset": 0.0,
+              "min_gap": 0.2,
+              "status": "PASS"
+            },
+            "new": {
+              "hole_id": "be9a64b3ec529c53",
+              "hole_center": [
+                5.08,
+                44.45
+              ],
+              "hole_d": [
+                3.2,
+                3.2
+              ],
+              "dx": 0.0,
+              "dy": -0.0,
+              "offset": 0.0,
+              "min_gap": 0.2,
+              "status": "PASS"
+            }
+          },
+          {
+            "kind": "post",
+            "index": 3,
+            "post": [
+              91.44,
+              44.45
+            ],
+            "old": {
+              "hole_id": "4b5cb7b489112427",
+              "hole_center": [
+                91.44,
+                44.45
+              ],
+              "hole_d": [
+                3.2,
+                3.2
+              ],
+              "dx": 0.0,
+              "dy": -0.0,
+              "offset": 0.0,
+              "min_gap": 0.2,
+              "status": "PASS"
+            },
+            "new": {
+              "hole_id": "a9e1462f9b0995ba",
+              "hole_center": [
+                91.44,
+                44.45
+              ],
+              "hole_d": [
+                3.2,
+                3.2
+              ],
+              "dx": 0.0,
+              "dy": -0.0,
+              "offset": 0.0,
+              "min_gap": 0.2,
+              "status": "PASS"
+            }
+          }
+        ],
+        "overall": "NEEDS_INFO",
+        "report_md": "# 板壳配合检查报告\n\n- 接口位号：`USB1`\n- 最小余量要求：0.3 mm\n- 总体结论：**NEEDS_INFO**\n\n## 待补充信息\n- opening（旧壳开口矩形 xmin/xmax/ymin/ymax，单位 mm）\n\n| 类型 | 对象 | 版本 | 结论 | 关键数值 |\n|---|---|---|---|---|\n| 接口-开口 | USB1 | both | NEEDS_INFO | 缺少旧壳开口尺寸，补齐 opening 后重新计算 |\n| 定位柱-安装孔 | #0 @ [5.08, 5.08] | old | PASS | offset=0.0 mm, min_gap=0.2 mm |\n| 定位柱-安装孔 | #0 @ [5.08, 5.08] | new | PASS | offset=0.0 mm, min_gap=0.2 mm |\n| 定位柱-安装孔 | #1 @ [91.44, 5.08] | old | PASS | offset=0.0 mm, min_gap=0.2 mm |\n| 定位柱-安装孔 | #1 @ [91.44, 5.08] | new | PASS | offset=0.0 mm, min_gap=0.2 mm |\n| 定位柱-安装孔 | #2 @ [5.08, 44.45] | old | PASS | offset=0.0 mm, min_gap=0.2 mm |\n| 定位柱-安装孔 | #2 @ [5.08, 44.45] | new | PASS | offset=0.0 mm, min_gap=0.2 mm |\n| 定位柱-安装孔 | #3 @ [91.44, 44.45] | old | PASS | offset=0.0 mm, min_gap=0.2 mm |\n| 定位柱-安装孔 | #3 @ [91.44, 44.45] | new | PASS | offset=0.0 mm, min_gap=0.2 mm |\n"
+      }
+    },
+    {
+      "tool": "ask_user",
+      "args": {
+        "question": "为了计算 USB1 与旧壳开口的余量，请提供旧壳开口矩形尺寸（板级坐标，单位 mm）：xmin、xmax、ymin、ymax 分别是多少？（例如 {\"xmin\":..,\"xmax\":..,\"ymin\":..,\"ymax\":..}）如果旧壳开口本身就是按旧版 USB1 居中开的，也请直接说明，我会据此向你确认具体数值。"
+      },
+      "ok": true,
+      "result": "旧壳开口 X 从 42.5 到 54.0，Y 从 42.2 到 48.8，单位毫米"
+    },
+    {
+      "tool": "check_shell",
+      "args": {
+        "old_dir": "fixtures/v55_old",
+        "new_dir": "fixtures/v55_new",
+        "shell": {
+          "clearance_min": 0.3,
+          "interface": "USB1",
+          "opening": {
+            "xmax": 54.0,
+            "xmin": 42.5,
+            "ymax": 48.8,
+            "ymin": 42.2
+          },
+          "posts": [
+            {
+              "radius": 1.4,
+              "tol": 0.25,
+              "x": 5.08,
+              "y": 5.08
+            },
+            {
+              "radius": 1.4,
+              "tol": 0.25,
+              "x": 91.44,
+              "y": 5.08
+            },
+            {
+              "radius": 1.4,
+              "tol": 0.25,
+              "x": 5.08,
+              "y": 44.45
+            },
+            {
+              "radius": 1.4,
+              "tol": 0.25,
+              "x": 91.44,
+              "y": 44.45
+            }
+          ]
+        }
+      },
+      "ok": true,
+      "result": {
+        "interface": "USB1",
+        "opening": {
+          "xmax": 54.0,
+          "xmin": 42.5,
+          "ymax": 48.8,
+          "ymin": 42.2
+        },
+        "clearance_min": 0.3,
+        "missing": [],
+        "checks": [
+          {
+            "kind": "interface",
+            "pcb": "old",
+            "designator": "USB1",
+            "status": "PASS",
+            "bbox": {
+              "xmin": 42.935,
+              "xmax": 53.585,
+              "ymin": 42.636,
+              "ymax": 48.354
+            },
+            "clearance": {
+              "left": 0.435,
+              "right": 0.415,
+              "bottom": 0.436,
+              "top": 0.446
+            },
+            "min_clearance": 0.415,
+            "min_side": "right"
+          },
+          {
+            "kind": "interface",
+            "pcb": "new",
+            "designator": "USB1",
+            "status": "FAIL",
+            "bbox": {
+              "xmin": 53.095,
+              "xmax": 63.745,
+              "ymin": 42.636,
+              "ymax": 48.354
+            },
+            "clearance": {
+              "left": 10.595,
+              "right": -9.745,
+              "bottom": 0.436,
+              "top": 0.446
+            },
+            "min_clearance": -9.745,
+            "min_side": "right"
+          },
+          {
+            "kind": "post",
+            "index": 0,
+            "post": [
+              5.08,
+              5.08
+            ],
+            "old": {
+              "hole_id": "bee7fffec13373f8",
+              "hole_center": [
+                5.08,
+                5.08
+              ],
+              "hole_d": [
+                3.2,
+                3.2
+              ],
+              "dx": 0.0,
+              "dy": 0.0,
+              "offset": 0.0,
+              "min_gap": 0.2,
+              "status": "PASS"
+            },
+            "new": {
+              "hole_id": "8c4739c49989a00d",
+              "hole_center": [
+                5.08,
+                5.08
+              ],
+              "hole_d": [
+                3.2,
+                3.2
+              ],
+              "dx": 0.0,
+              "dy": 0.0,
+              "offset": 0.0,
+              "min_gap": 0.2,
+              "status": "PASS"
+            }
+          },
+          {
+            "kind": "post",
+            "index": 1,
+            "post": [
+              91.44,
+              5.08
+            ],
+            "old": {
+              "hole_id": "ddf4fb1f05fb000f",
+              "hole_center": [
+                91.44,
+                5.08
+              ],
+              "hole_d": [
+                3.2,
+                3.2
+              ],
+              "dx": 0.0,
+              "dy": 0.0,
+              "offset": 0.0,
+              "min_gap": 0.2,
+              "status": "PASS"
+            },
+            "new": {
+              "hole_id": "d3431a44eb01630e",
+              "hole_center": [
+                91.44,
+                5.08
+              ],
+              "hole_d": [
+                3.2,
+                3.2
+              ],
+              "dx": 0.0,
+              "dy": 0.0,
+              "offset": 0.0,
+              "min_gap": 0.2,
+              "status": "PASS"
+            }
+          },
+          {
+            "kind": "post",
+            "index": 2,
+            "post": [
+              5.08,
+              44.45
+            ],
+            "old": {
+              "hole_id": "6557dd7503afb187",
+              "hole_center": [
+                5.08,
+                44.45
+              ],
+              "hole_d": [
+                3.2,
+                3.2
+              ],
+              "dx": 0.0,
+              "dy": -0.0,
+              "offset": 0.0,
+              "min_gap": 0.2,
+              "status": "PASS"
+            },
+            "new": {
+              "hole_id": "be9a64b3ec529c53",
+              "hole_center": [
+                5.08,
+                44.45
+              ],
+              "hole_d": [
+                3.2,
+                3.2
+              ],
+              "dx": 0.0,
+              "dy": -0.0,
+              "offset": 0.0,
+              "min_gap": 0.2,
+              "status": "PASS"
+            }
+          },
+          {
+            "kind": "post",
+            "index": 3,
+            "post": [
+              91.44,
+              44.45
+            ],
+            "old": {
+              "hole_id": "4b5cb7b489112427",
+              "hole_center": [
+                91.44,
+                44.45
+              ],
+              "hole_d": [
+                3.2,
+                3.2
+              ],
+              "dx": 0.0,
+              "dy": -0.0,
+              "offset": 0.0,
+              "min_gap": 0.2,
+              "status": "PASS"
+            },
+            "new": {
+              "hole_id": "a9e1462f9b0995ba",
+              "hole_center": [
+                91.44,
+                44.45
+              ],
+              "hole_d": [
+                3.2,
+                3.2
+              ],
+              "dx": 0.0,
+              "dy": -0.0,
+              "offset": 0.0,
+              "min_gap": 0.2,
+              "status": "PASS"
+            }
+          }
+        ],
+        "overall": "FAIL",
+        "report_md": "# 板壳配合检查报告\n\n- 接口位号：`USB1`\n- 旧壳开口：X[42.5, 54.0] Y[42.2, 48.8] mm\n- 最小余量要求：0.3 mm\n- 总体结论：**FAIL**\n\n| 类型 | 对象 | 版本 | 结论 | 关键数值 |\n|---|---|---|---|---|\n| 接口-开口 | USB1 | old | PASS | min_clearance=0.415 (right) |\n| 接口-开口 | USB1 | new | FAIL | min_clearance=-9.745 (right) |\n| 定位柱-安装孔 | #0 @ [5.08, 5.08] | old | PASS | offset=0.0 mm, min_gap=0.2 mm |\n| 定位柱-安装孔 | #0 @ [5.08, 5.08] | new | PASS | offset=0.0 mm, min_gap=0.2 mm |\n| 定位柱-安装孔 | #1 @ [91.44, 5.08] | old | PASS | offset=0.0 mm, min_gap=0.2 mm |\n| 定位柱-安装孔 | #1 @ [91.44, 5.08] | new | PASS | offset=0.0 mm, min_gap=0.2 mm |\n| 定位柱-安装孔 | #2 @ [5.08, 44.45] | old | PASS | offset=0.0 mm, min_gap=0.2 mm |\n| 定位柱-安装孔 | #2 @ [5.08, 44.45] | new | PASS | offset=0.0 mm, min_gap=0.2 mm |\n| 定位柱-安装孔 | #3 @ [91.44, 44.45] | old | PASS | offset=0.0 mm, min_gap=0.2 mm |\n| 定位柱-安装孔 | #3 @ [91.44, 44.45] | new | PASS | offset=0.0 mm, min_gap=0.2 mm |\n"
+      }
+    }
+  ],
+  "transcript": [
+    {
+      "role": "assistant",
+      "message": {
+        "content": "我先同时查看两版工程，并尝试调用检查。",
+        "reasoning_content": "The shell is missing \"opening\". Let me first call inspect_project on both, and check_shell to see missing fields.\n\nLet me call the tools in parallel.",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"project_dir\": \"fixtures/v55_old\"}",
+              "name": "inspect_project"
+            },
+            "id": "call_00_s8hfhq010uar8buqb97rjxf5",
+            "type": "function"
+          },
+          {
+            "function": {
+              "arguments": "{\"project_dir\": \"fixtures/v55_new\"}",
+              "name": "inspect_project"
+            },
+            "id": "call_01_t30gq9crdb36n6qaiu8bt0us",
+            "type": "function"
+          }
+        ]
+      }
+    },
+    {
+      "role": "assistant",
+      "message": {
+        "content": "",
+        "reasoning_content": "Now call check_shell with the given shell (no opening). It will presumably return missing: [\"opening\"].",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"old_dir\": \"fixtures/v55_old\", \"new_dir\": \"fixtures/v55_new\", \"shell\": {\"interface\": \"USB1\", \"clearance_min\": 0.3, \"posts\": [{\"x\": 5.08, \"y\": 5.08, \"radius\": 1.4, \"tol\": 0.25}, {\"x\": 91.44, \"y\": 5.08, \"radius\": 1.4, \"tol\": 0.25}, {\"x\": 5.08, \"y\": 44.45, \"radius\": 1.4, \"tol\": 0.25}, {\"x\": 91.44, \"y\": 44.45, \"radius\": 1.4, \"tol\": 0.25}]}}",
+              "name": "check_shell"
+            },
+            "id": "call_00_g6ote3pe1mfqxrhyo6txzlqp",
+            "type": "function"
+          }
+        ]
+      }
+    },
+    {
+      "role": "assistant",
+      "message": {
+        "content": "已能确定的部分（来自工具返回）：\n\n**改版相对旧版的变化**\n- `USB1`（USB-C，20 焊盘）：位置由 (48.26, 45.72) 变为 (58.42, 45.72)，沿 X 方向平移 **+10.16 mm**，Y 方向、旋转角（0°）均未变。\n  - 焊盘外廓：旧版 X 范围为 42.93489 至 53.58511 mm，改版 X 范围为 53.09489 至 63.74511 mm；Y 范围两版相同，均为 42.6359066 至 48.3541197 mm。\n- `C1`（C0402）：位置未变（22.86, 22.86）。\n- 4 个安装孔与板框完全未变：孔位为 (5.08,5.08)、(91.44,5.08)、(5.08,44.45)、(91.44,44.45)，孔径均为 3.2×3.2 mm；板框为 96.52 × 49.53 mm。\n\n**定位柱检查（已可判定）**：4 根定位柱在新旧两版均为 PASS，偏移量 offset 均为 0.0 mm，最小间隙 min_gap 均为 0.2 mm，在 tol=0.25 以内。因此**旧壳的 4 根定位柱和安装孔位置无需改动**。\n\n**尚缺信息**：接口与开口的配合还无法判定。`check_shell` 返回 NEEDS_INFO，缺少旧壳开口矩形（opening）。",
+        "reasoning_content": "Now I need to ask user for opening. Report what's determined first, then ask_user.\n\nI should report known: USB1 moved from x=48.26 to x=58.42 (dx=+10.16 mm), y unchanged 45.72, rotation 0. bbox old x 42.93489–53.58511, new 53.09489–63.74511. So the opening in the shell likely needs to shift +10.16 mm in x (if it was aligned with old USB1). Posts all PASS, holes unchanged, outline unchanged, C1 unchanged.\n\nThen ask for opening.",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"question\": \"为了计算 USB1 与旧壳开口的余量，请提供旧壳开口矩形尺寸（板级坐标，单位 mm）：xmin、xmax、ymin、ymax 分别是多少？（例如 {\\\"xmin\\\":..,\\\"xmax\\\":..,\\\"ymin\\\":..,\\\"ymax\\\":..}）如果旧壳开口本身就是按旧版 USB1 居中开的，也请直接说明，我会据此向你确认具体数值。\"}",
+              "name": "ask_user"
+            },
+            "id": "call_00_in83xzmbxdkwhvswcq0410c7",
+            "type": "function"
+          }
+        ]
+      }
+    },
+    {
+      "role": "assistant",
+      "message": {
+        "content": "",
+        "reasoning_content": "Now merge opening and re-run check_shell.",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"old_dir\": \"fixtures/v55_old\", \"new_dir\": \"fixtures/v55_new\", \"shell\": {\"clearance_min\": 0.3, \"interface\": \"USB1\", \"opening\": {\"xmax\": 54.0, \"xmin\": 42.5, \"ymax\": 48.8, \"ymin\": 42.2}, \"posts\": [{\"radius\": 1.4, \"tol\": 0.25, \"x\": 5.08, \"y\": 5.08}, {\"radius\": 1.4, \"tol\": 0.25, \"x\": 91.44, \"y\": 5.08}, {\"radius\": 1.4, \"tol\": 0.25, \"x\": 5.08, \"y\": 44.45}, {\"radius\": 1.4, \"tol\": 0.25, \"x\": 91.44, \"y\": 44.45}]}}",
+              "name": "check_shell"
+            },
+            "id": "call_00_ua4ib2ureqceqelblgwqbseu",
+            "type": "function"
+          }
+        ]
+      }
+    },
+    {
+      "role": "assistant",
+      "message": {
+        "content": "## 板壳配合检查结论：**FAIL**（总体不通过）\n\n### 需要调整的位置\n**只有一处：旧壳上 USB1 的开口**（需要沿 X 方向移动或扩大）\n\n| 项目 | 旧版 USB1 | 改版 USB1 |\n|---|---|---|\n| 焊盘外廓 X | 42.935 → 53.585 mm | 53.095 → 63.745 mm |\n| 焊盘外廓 Y | 42.636 → 48.354 mm | 42.636 → 48.354 mm |\n| 旧壳开口 X[42.5, 54.0] 的余量 | 左 0.435、右 0.415、下 0.436、上 0.446，**PASS** | 左 10.595、**右 −9.745**、下 0.436、上 0.446，**FAIL** |\n\n- 方向与尺寸：改版中 USB1 沿 X 方向平移了 **+10.16 mm**（Y 方向和旋转角未变），因此它的右端（63.745 mm）已经**超出旧壳开口右边界（54.0 mm）9.745 mm**，而左侧空出 10.595 mm。这是开口位置与器件干涉的问题，并非余量偏小。\n- Y 方向无需改动：下余量 0.436 mm、上余量 0.446 mm，都大于 0.3 mm 的要求。\n\n### 可以保留的部分\n- **4 根定位柱与安装孔：全部 PASS**，两版偏移量均为 0.0 mm、最小间隙均为 0.2 mm（在 tol 0.25 内）——旧壳的柱位和孔位完全不需要改。\n- **板框（96.52 × 49.53 mm）两版一致**，壳体腔体与外形不需要改。\n- **C1（22.86, 22.86）未变**，不影响壳体。\n- 开口的 **Y 向尺寸（42.2 ~ 48.8）可继续沿用**。\n\n### 下一步建议\n1. 若壳体可改：把 USB1 开口整体沿 +X 方向平移 10.16 mm（即开口 X 改为约 52.66 ~ 64.16 mm，按旧壳开口尺寸等量平移），这样左、右余量会回到约 0.435 mm 和 0.415 mm，与旧版一致，满足 0.3 mm 要求；也可保持开口不动、仅把 X 向加大，但左侧会留下 10.6 mm 空档，外观上不理想。\n2. 若壳体不能动：需把 PCB 上 USB1 移回 X ≈ 48.26 mm（或改用线材或柔性连接），否则装配时 USB-C 插不进开口。\n3. 定稿前建议用改后的开口矩形再调用一次 check_shell 复算，确认 USB1 四个方向余量均 ≥ 0.3 mm。\n4. 以上开口新坐标是按 10.16 mm 平移推算的建议值，请以你实际结构图为准。",
+        "reasoning_content": "Report. Compute needed opening: new bbox X [53.095, 63.745], Y [42.636, 48.354]. With clearance_min 0.3, opening needs xmin ≤ 53.095-0.3 = 52.795, xmax ≥ 63.745+0.3 = 64.045. But those are derived numbers — arithmetic on tool numbers is fine but should label as derived. Y is fine as-is: bottom clearance 0.436, top 0.446.\n\nNote: opening X max 54.0 is 9.745 mm short of new USB1 right edge; the new connector extends 63.745 > 54.0, so it's outside the opening entirely (interference). left clearance 10.595 (empty space).\n\nNext steps: enlarge opening to cover new connector position; suggest opening shifted +10.16 with same size, giving left/right clearance ~0.435/0.415... Actually if shifted +10.16: xmin 52.66, xmax 64.16 → left clearance 52.66-53.095 = -0.435? Wait careful: left clearance = bbox.xmin - opening.xmin = 53.095-52.66 = 0.435. right = opening.xmax - bbox.xmax = 64.16-63.745 = 0.415. Good, same as old. But this is derived; label as suggestion based on +10.16 shift.\n\nAlso could shift PCB back. Mention alternative: if shell must stay, move USB1 back by 10.16 mm.\n\nReport concisely.",
+        "role": "assistant"
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "interface": "J1",
+  "opening": {"xmin": 42.5, "xmax": 54.0, "ymin": -48.8, "ymax": -42.2},
+  "clearance_min": 0.3,
+  "posts": []
+}
