@@ -1,4 +1,4 @@
-# 板壳配合检查 Agent（board-shell-check）
+﻿# 板壳配合检查 Agent（board-shell-check）
 
 **嘉立创 EDA AI 驱动硬件开发工具生态热身赛 · AI Agent 赛道参赛作品**
 
@@ -31,7 +31,7 @@
 
 ```bash
 # 1. 克隆仓库（或下载 ZIP 解压）
-git clone <YOUR_REPO_URL> board-shell-check
+git clone https://github.com/HHH22-ENG/board-shell-check.git
 cd board-shell-check
 
 # 2. 安装（可选，直接以仓库根目录运行也可以）
