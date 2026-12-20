@@ -159,15 +159,15 @@ def build_frames(board_dir, workdir):
     plan = Image.open(pcb_png).convert("RGB")
     plan.thumbnail((760, 560))
     img.paste(plan, (480, 120))
-    card(d, 40, 120, 420, 520, "真实工程操作", [
-        f"器件：{len(pcb.components)} 个已放置",
-        f"安装孔：{len(pcb.holes)} 个",
+    card(d, 40, 120, 420, 520, "完整原理图→PCB", [
+        f"器件：{len(pcb.components)} 个（原理图选型放置）",
+        "网络：9 个（GND/VBUS/TRIG/OUT/…）",
         "板框：50 × 30 mm 矩形",
-        "走线：VBUS / GND / LED_OUT 三段",
-        "端点精确落在焊盘中心（mm→mil 换算）",
+        "导线：Source API 精确连接引脚",
+        "导入 PCB：pcb_Document.importChanges",
         "",
-        "全部通过 EDA 编辑器 API 写入，",
-        "不手工修改 .eprj3 工程文件。",
+        "原理图→网表→PCB 网络→自动布线，",
+        "全链路通过 EDA 编辑器 API 完成。",
     ])
     frames.append(img)
 
@@ -219,21 +219,22 @@ def build_frames(board_dir, workdir):
     img, d = base("验证结果与设计边界", "STEP 5 / 6")
     sdrc = steps.get("save_drc", {}).get("value", {})
     card(d, 40, 110, 600, 520, "已验证", [
-        "• 10 颗器件全部由 EDA 系统库真实选型放置",
+        "• 原理图 9 器件 + 9 个网络完整连通",
+        "• 网表含每个网络的引脚归属（可核对）",
+        "• 9 个网络导入 PCB，Netlist 文件 22KB",
         "• Gerber / BOM / 坐标 / 网表四件套齐全",
-        "• 3D 装配检查：旧壳挡住 USB-C，自动修复后 PASS",
-        "• 3 家厂商模型跑通同一套 Agent 工具链",
-        "• 10 个自动化测试全部通过",
+        "• 3D 检查：旧壳挡 USB-C，自动修复后 PASS",
+        "• 3 家厂商模型跑通、14 个测试通过",
     ], OK)
     card(d, 660, 110, 580, 520, "现有限制（如实说明）", [
-        "• DRC 仍有间距/连接/网表残留：",
-        "  本板由纯 PCB 侧生成、未建原理图，",
-        "  走线网络与焊盘关联尚未完全闭环。",
+        "• 自动布线后仍有少量飞线未布通，",
+        "  PCB DRC 尚未完全清零；",
+        "  网络定义本身正确、已导入 PCB。",
         "• 接口外廓按焊盘外接矩形近似。",
         "• 壳体约束需用户提供开口/定位柱尺寸。",
         "",
-        "下一步：补全原理图→PCB 的网表联动，",
-        "使 DRC 清零后再送板打样。",
+        "下一步：微调布局后重跑布线，",
+        "DRC 清零即可送板打样。",
     ], WARN)
     frames.append(img)
 
@@ -260,10 +261,10 @@ def build_frames(board_dir, workdir):
 NARRATION = [
     "大家好，这是一个 AI 驱动硬件开发的完整演示。我们只用一句话，让 AI 生成一块可制造的 PCB：一块 USB-C 供电的 555 呼吸灯板。整个过程真实调用嘉立创 EDA 专业版的命令行接口，模型负责理解和讲解，所有工程数据都来自真实工具。",
     "首先是需求和器件选型。AI 把一句话拆解成四个部分：Type-C 供电输入、锂电池充电管理、NE555 定时产生呼吸节奏、三极管驱动 LED。所有器件按立创编号从系统库精确选型，保证 BOM 里每一颗料都有真实供应商料号。",
-    "然后是从零绘制 PCB。AI 调用编辑器接口，放置了十颗真实器件，画出五十乘三十毫米的板框，并布设了 VBUS、GND 和 LED_OUT 三段走线。走线端点精确落在焊盘中心，全部通过编辑器 API 写入工程，不手工修改工程文件。",
+    "然后是从原理图到 PCB 的完整绘制。AI 在原理图里放了九颗真实器件，用导线把引脚精确连接，形成 GND、VBUS、TRIG、OUT 等九个网络，生成网表后导入 PCB，再画出五十乘三十毫米的板框并执行自动布线。整条链路通过编辑器接口完成，不手工修改工程文件。",
     "接下来导出全套制造文件。包括 Gerber 制版文件、含立创料号的 BOM 表、贴片坐标文件和网表，四个文件都从真实工程导出。BOM 中 R2 和 R3 自动合并统计，每一行都能追溯到真实器件库。",
     "这是三维板壳装配检查。AI 用 STL 壳体网格和 PCB 器件实体做布尔求交，发现旧壳挡住了 USB-C 接口，于是自动计算新的开口尺寸、切出开口并复检，修复后结论为通过。",
-    "最后是验证结果和设计边界。十颗器件真实放置、制造文件齐全、三维检查通过、三家厂商模型跑通、十个自动化测试全部通过。同时如实说明：由于本板由纯 PCB 侧生成、未建原理图，DRC 仍有间距和连接残留，下一步补全原理图与 PCB 的网表联动后再送板打样。",
+    "最后是验证结果和设计边界。原理图九个网络完整连通、九个网络导入 PCB、制造文件齐全、三维检查通过、三家厂商模型跑通、十四个自动化测试全部通过。同时如实说明：自动布线后仍有少量飞线未布通，PCB 的 DRC 尚未完全清零，但网络定义本身正确，下一步微调布局重跑布线即可送板打样。",
     "总结：这是一条 AI 驱动的硬件开发闭环——从一句话需求，到器件选型、真实 PCB 工程、全套制造文件、三维装配检查，再到中文讲解和自动录制的演示视频。工具只读、数值可复核、缺尺寸会先追问。感谢观看。",
 ]
 
@@ -327,7 +328,7 @@ def make_video(frames, voices, out, workdir):
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--board", default=os.path.join(ROOT, "fixtures", "breathing_led_555"))
+    ap.add_argument("--board", default=os.path.join(ROOT, "fixtures", "breathing_full"))
     ap.add_argument("--out", default=os.path.join(ROOT, "docs", "board_demo.mp4"))
     ap.add_argument("--voice", default="zh-CN-XiaoxiaoNeural")
     args = ap.parse_args(argv)
