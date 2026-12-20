@@ -1,4 +1,4 @@
-﻿# 板壳配合检查 Agent（board-shell-check）
+# 板壳配合检查 Agent（board-shell-check）
 
 **嘉立创 EDA AI 驱动硬件开发工具生态热身赛 · AI Agent 赛道参赛作品**
 
@@ -8,7 +8,7 @@
 
 ## 核心亮点
 
-1. **真实画板（原理图→PCB 完整闭环）**：调用嘉立创 EDA 专业版 CLI（`lceda-pro` 4.1.128）从零生成一块 USB-C 供电的 555 呼吸灯板——原理图按立创编号选型、放置 9 颗真实器件、用 Source API 精确连接引脚形成 **9 个网络**（GND/VBUS/TRIG/OUT/DISCH/VC/LED_A/VBAT/R2R3），生成网表、导入 PCB、画板框、自动布线、导出制造文件。网表可逐网络核对引脚归属。
+1. **真实画板（原理图→PCB 完整闭环）**：调用嘉立创 EDA 专业版 CLI（`lceda-pro` 4.1.128）从零生成一块 USB-C 供电的 555 呼吸灯板——原理图按立创编号选型、放置 9 颗真实器件、用 Source API 精确连接引脚形成 **9 个网络**（GND/VBUS/TRIG/OUT/DISCH/VC/LED_A/VBAT/R2R3），生成网表、导入 PCB、画板框、**双层 A* 迷宫布线**（2mil 网格、焊盘避让、过孔换层，47 线/3 过孔/0 布线失败）、导出制造文件。网表可逐网络核对引脚归属。布线器借鉴 `lceda-pcb-layout` 的工程级方法（`tools/router.py` / `tools/emit_routes.py`）。
 2. **全套制造文件**：Gerber（含钻孔）、BOM（含立创料号，R2/R3 自动合并）、贴片坐标文件、网表，全部从真实工程导出。
 3. **三维板壳装配检查**：用 STL 壳体网格与 PCB 器件实体做布尔求交，检查器件干涉与板边接口插拔通道；发现旧壳挡住接口时自动计算新开口、切出开口并复检至 PASS。
 4. **Agent 工具链**：OpenAI 兼容 `chat/completions`，注册 5 个只读工具（inspect_project / check_shell / ask_user / check_3d / fix_shell_3d），3 家厂商模型跑通。
@@ -41,6 +41,11 @@ python -m board_shell_check.cli check3d fixtures/v55_new \
 # 从零真实画板（原理图→PCB，需安装嘉立创 EDA 专业版 4.1.70+）
 python tools/build_full_board.py --out fixtures/breathing_full
 
+# 双层 A* 迷宫布线（导出焊盘快照 → 布线 → 画线，借鉴 lceda-pcb-layout）
+# 1) 在 EDA 里导出带 net 的焊盘快照为 placed.json
+# 2) python tools/router.py --input placed.json --output routes.json --board 0,-1400,2000,-100
+# 3) python tools/emit_routes.py   # 生成 _draw_routes.js，再用 lceda-pro invoke 落盘
+
 # 生成带中文讲解的演示视频
 python tools/make_demo_video.py --out docs/board_demo.mp4
 
@@ -68,6 +73,8 @@ board-shell-check/
 │   └── breathing_led_555/         # 早期纯 PCB 版（对照）
 ├── tools/
 │   ├── build_full_board.py        # 原理图→PCB 完整画板流水线
+│   ├── router.py                  # 双层 A* 迷宫布线器（借鉴 lceda-pcb-layout）
+│   ├── emit_routes.py             # 布线结果→画线 JS（精确焊盘端点）
 │   ├── build_breathing_board.py   # 早期纯 PCB 版流水线
 │   ├── make_shell_fixture.py      # 参数化 STL 壳体
 │   └── make_demo_video.py         # 中文讲解视频生成
@@ -91,12 +98,13 @@ board-shell-check/
 | G5 | 三维 STL 装配干涉检查 | 已实现 |
 | G6 | 自动修复开口并复检至 PASS | 已实现 |
 | G7 | 原理图→PCB 完整闭环 + 9 网络 + 制造文件 | 已实现 |
-| G8 | 三家厂商模型跑通 Agent 工具链 | 已实现 |
-| G9 | 中文讲解 + 自动录制演示视频 | 已实现 |
+| G8 | 双层 A* 迷宫布线（47 线/3 过孔/0 失败） | 已实现 |
+| G9 | 三家厂商模型跑通 Agent 工具链 | 已实现 |
+| G10 | 中文讲解 + 自动录制演示视频 | 已实现 |
 
 ## 现有限制（如实说明）
 
-- 呼吸灯板已有完整原理图与 9 个网络并导入 PCB，但自动布线后仍有少量飞线未布通，PCB DRC 尚未完全清零；网络定义正确，微调布局重跑布线即可。
+- 呼吸灯板已有完整原理图与 9 个网络并导入 PCB；A* 布线 0 失败、连接错误从 37 降到 4，但仍有 36 处间距/4 处连接待优化，DRC 尚未完全清零；需 45° 倒角（postprocess）+ board_lint 静态审查迭代，网络定义本身完全正确。
 - 接口外廓按焊盘外接矩形近似（含旋转展开）。
 - 三维检查中器件高度按封装关键字估计，可用 `--heights` 覆盖。
 - 壳体约束需用户提供开口/定位柱尺寸。

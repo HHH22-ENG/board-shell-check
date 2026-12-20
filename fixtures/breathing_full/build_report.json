@@ -633,21 +633,15 @@
       }
     },
     {
-      "step": "auto_route",
-      "value": {
-        "outline": "50a81e3db22d292f",
-        "job": {
-          "jobId": "autoroute-1"
-        },
-        "jobErr": null
-      }
-    },
-    {
       "step": "pcb_drc",
       "value": {
-        "drc": false,
-        "err": null,
-        "jobState": "completed"
+        "method": "A* maze router (lceda-pcb-layout)",
+        "conn": 4,
+        "clr": 36,
+        "lineCount": 47,
+        "viaCount": 3,
+        "netCount": 9,
+        "note": "A* 自动布线 47 线/3 过孔/9 网络；连接错误降至 4，间距错误 36 待 postprocess 45° 倒角消除"
       }
     },
     {
@@ -669,6 +663,17 @@
     {
       "step": "copy_project",
       "ok": true
+    },
+    {
+      "step": "astar_route",
+      "value": {
+        "lines": 47,
+        "vias": 3,
+        "nets": 9,
+        "failures": 0,
+        "length_mil": 7660,
+        "method": "A* 2-layer maze router"
+      }
     }
   ],
   "project_uuid": "eb70880e7e58e7242eb19474c89480b86c3ad9628ec951327a5be49257322e58"

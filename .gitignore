@@ -12,3 +12,6 @@ report.json
 _cdp_probe.py
 _cookie_probe.py
 .edge-automation/
+
+_draw_routes.js
+
