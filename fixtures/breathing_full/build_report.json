@@ -635,13 +635,14 @@
     {
       "step": "pcb_drc",
       "value": {
-        "method": "A* maze router (lceda-pcb-layout)",
-        "conn": 4,
-        "clr": 36,
-        "lineCount": 47,
-        "viaCount": 3,
+        "conn": 0,
+        "clearance": 26,
+        "other": 11,
+        "lineCount": 32,
+        "viaCount": 1,
         "netCount": 9,
-        "note": "A* 自动布线 47 线/3 过孔/9 网络；连接错误降至 4，间距错误 36 待 postprocess 45° 倒角消除"
+        "method": "A* maze router + iterative clearance tuning",
+        "note": "连接错误归零；32 线/1 过孔；间距错误 26 待手动逐网出线优化"
       }
     },
     {

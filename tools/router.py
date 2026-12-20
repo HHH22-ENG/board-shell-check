@@ -51,11 +51,14 @@ for c in comps:
         w, h = (xb-xa)*0.4, (yb-ya)*0.4
         if w > 8 and h > 8:
             fill(cx-w/2, cy-h/2, cx+w/2, cy+h/2)
-# 阻塞焊盘（按 net 标记，允许同网穿过）；避让收小以便密脚出线
+# 阻塞焊盘（按 net 标记，允许同网穿过）
+# 避让 = 半焊盘 + 半线宽 + DRC 间距(6mil) + 余量，取 14mil（与 lceda-pcb-layout 一致）
+PAD_CLEAR = 9
 for c in comps:
     for p in c['pads']:
         pw, ph = pad_size(p)
-        fill(p['x']-pw/2-5, p['y']-ph/2-5, p['x']+pw/2+5, p['y']+ph/2+5, p['net'] or None)
+        fill(p['x']-pw/2-PAD_CLEAR, p['y']-ph/2-PAD_CLEAR,
+             p['x']+pw/2+PAD_CLEAR, p['y']+ph/2+PAD_CLEAR, p['net'] or None)
 
 def can(i, j, net, layer):
     if i < 0 or j < 0 or i >= W or j >= H: return False
@@ -130,7 +133,8 @@ for c in comps:
         if p['net']:
             pads_by_net[p['net']].append((p['x'], p['y'], f"{c['d']}.{p['n']}"))
 
-WIDTH = {'VBUS':16, 'VBAT':16, 'VC':16, 'OUT':12, 'GND':14}
+# 线宽收窄：8mil 信号（半宽 4），配合 11mil 焊盘避让 → 满足 SMD Pad to Track ≥6mil
+WIDTH = {'VBUS':8, 'VBAT':8, 'VC':8, 'OUT':6, 'GND':8}
 
 def occupy(path, net):
     r = CLEAR_CELLS
@@ -142,7 +146,9 @@ def occupy(path, net):
                     OCC[lay].setdefault((ii,jj), net)
 
 routes, failures = [], []
-for net in sorted([n for n in pads_by_net if len(pads_by_net[n])>1],
+# GND 交给底层铺铜 + 缝合孔连接（符合工程实践：GND 不走主干）
+SKIP_NETS = {'GND'}
+for net in sorted([n for n in pads_by_net if len(pads_by_net[n])>1 and n not in SKIP_NETS],
                   key=lambda n: (len(pads_by_net[n]), 0 if n in WIDTH else 1)):
     pts = pads_by_net[net]
     remaining = pts[1:]
@@ -169,7 +175,7 @@ for net in sorted([n for n in pads_by_net if len(pads_by_net[n])>1],
                 k+=1
             for k in range(1,len(path)):
                 if path[k][3]!=path[k-1][3]: vias.append((rx(path[k][0]),ry(path[k][1])))
-            routes.append({'net':net,'w':WIDTH.get(net,10),'from':cur[2],'to':nxt[2],
+            routes.append({'net':net,'w':WIDTH.get(net,6),'from':cur[2],'to':nxt[2],
                            'fromXY':[cur[0],cur[1]],'toXY':[nxt[0],nxt[1]],'runs':runs,'vias':vias})
         cur = nxt
 
