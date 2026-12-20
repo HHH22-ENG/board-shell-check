@@ -21,9 +21,13 @@
 
 ![完整 PCB 布线视图](fixtures/breathing_full/pcb_real.png)
 
+## 开源对标与复刻（抄作业）
+
+不只闭门造车——我们找了 GitHub 上经过验证的成熟开源板 **Cyclone-92 TP4056 充电保护板**（18 器件 / 133 段走线 / 4 过孔 / 22.98×15.64mm），用 AI 解析其 KiCad 工程、提取坐标与线宽，在嘉立创 EDA 里复刻落盘。复刻板保留了开源板的 **45° 斜切、电源宽信号细、单面优先、不铺整板实铜** 等专业设计语言，132/133 段走线成功、DRC 无连接错误。详见 [开源对标报告](fixtures/opensource_reference/README.md)，复刻板截图 `fixtures/opensource_reference/replication/replica_pcb.png`。
+
 ## 演示视频
 
-`docs/board_demo.mp4`（8 场景，带中文讲解）：从需求→选型→真实 PCB 全图与特写→制造文件→3D 检查→验证边界→总结。视频中的 PCB 画面就是上面这张 EDA 真实截图。
+`docs/board_demo.mp4`（9 场景，带中文讲解）：需求→选型→真实 PCB 全图与特写→**开源对标复刻**→制造文件→3D 检查→验证边界→总结。视频含上面两张 EDA 真实截图（手搓板 + 开源复刻板）。
 
 另有 `docs/demo.mp4`（接口移位案例）与 `docs/demo_ask_user.mp4`（缺尺寸追问案例）。
 
@@ -72,6 +76,7 @@ board-shell-check/
 │   ├── agent.py                   # OpenAI 兼容 Agent 循环（5 工具）
 │   └── video.py                   # 由运行记录渲染视频
 ├── fixtures/
+│   ├── opensource_reference/      # 开源对标：Cyclone-92 TP4056 板 + AI 复刻
 │   ├── v55_old/ v55_new/          # A/B 版 .eprj3（USB1 右移 10.16mm）
 │   ├── badge_ref_old/ _new/       # 官方参考工程（301 器件）J1 移位
 │   ├── shell_3d/                  # STL 壳体、修复后 STL、3D 报告与图片
